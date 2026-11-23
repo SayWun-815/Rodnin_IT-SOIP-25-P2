@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp8
+{
+    class Person
+    {
+        public string Name;
+        public int Age;
+
+        public Person(string name, int age)
+        {
+            Name = name;
+            Age = age;
+        }
+    }
+
+    class Program
+    {
+        static void ResetPersonWithoutRef(Person person)
+        {
+            person = null;
+            Console.WriteLine("Внутри ResetPersonWithoutRef: person установлен в null.");
+        }
+
+        static void ResetPersonWithRef(ref Person person)
+        {
+            person = null;
+            Console.WriteLine("Внутри ResetPersonWithRef: person установлен в null.");
+        }
+
+        static void ChangeName(Person person)
+        {
+            person.Name = "леня";
+        }
+
+        static void Main()
+        {
+            Person person1 = new Person("саша", 30);
+            Person person2 = new Person("катя", 25);
+
+            Console.WriteLine("Исходные данные:");
+            Console.WriteLine($"Name: {person1.Name}, Age: {person1.Age}");
+            Console.WriteLine($"Name: {person2.Name}, Age: {person2.Age}");
+
+            Console.WriteLine("Попытка сброса БЕЗ ref");
+
+            ResetPersonWithoutRef(person1);
+
+            if (person1 != null)
+            {
+                Console.WriteLine($"person1 не null: Name: {person1.Name}, Age: {person1.Age}");
+            }
+
+            Console.WriteLine("Попытка сброса С ref");
+
+            ResetPersonWithRef(ref person2);
+
+            if (person2 == null)
+            {
+                Console.WriteLine("person2 is null : Name: null, Age: null;");
+            }
+
+            Console.WriteLine("Изменение состояния объекта (без ref)");
+
+            ChangeName(person1);
+            Console.WriteLine($"Name: {person1.Name}, Age: {person1.Age}");
+        }
+    }
+}
